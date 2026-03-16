@@ -1,0 +1,14 @@
+model Speciality {
+    id          String    @id @unique @default(uuid())
+    title       String    @unique @db.VarChar(100)
+    description String?   @unique @db.Text
+    icon        String?   @db.VarChar(235)
+    isDeleted   Boolean   @default(false)
+    deletedAt   DateTime?
+    createdAt   DateTime  @default(now())
+    updatedAt   DateTime  @updatedAt
+
+    @@index([isDeleted], name: "idx_speciality_isDeleted")
+    @@index([title], name: "idx_speciality_title")
+    @@map("specialities")
+}
