@@ -11,6 +11,6 @@
     "forceConsistentCasingInFileNames": true
     // "ignoreDeprecations": "6.0"
   },
-  "include": ["src"],
+  "include": ["src", "src/app/interface/index.d.ts"],
   "exclude": ["node_modules", "dist"]
 }

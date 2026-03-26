@@ -1,11 +1,14 @@
-import { NextFunction, Request, RequestHandler, Response } from "express";
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import { Request, Response } from "express";
 import { specialityService } from "./speciality.service";
 import { catchAsync } from "../../shared/catchAsync";
 import { sendResponse } from "../../shared/sendResponse";
 
 const createSpeciality = async (req: Request, res: Response) => {
+  console.log(req.body);
+  const payload = { ...req.body, icon: req.file?.path };
   try {
-    const result = await specialityService.createSpeciality(req.body);
+    const result = await specialityService.createSpeciality(payload);
     res.status(200).json({
       success: true,
       message: "Speciality created successfully",
