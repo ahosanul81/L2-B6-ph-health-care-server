@@ -21,8 +21,8 @@ export class QueryBuilder<
   private page: number = 1;
   private limit: number = 10;
   private skip: number = 0;
-  private sortBy: string = "createdAt";
-  private sortOrder: "asc" | "desc" = "desc";
+  // private sortBy: string = "createdAt";
+  // private sortOrder: "asc" | "desc" = "desc";
   private selectFields: Record<string, boolean> | undefined;
 
   constructor(
